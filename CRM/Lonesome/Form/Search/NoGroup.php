@@ -22,16 +22,16 @@ class CRM_Lonesome_Form_Search_NoGroup extends CRM_Contact_Form_Search_Custom_Ba
     $form->addElement('checkbox', 'without_groups', ts('Contacts without groups'));
     $form->addElement('checkbox', 'without_tags', ts('Contacts without tags'));
     
-    $form->setDefaults(array(
+    $form->setDefaults([
       'without_groups' => true,
       'without_tags' => true
-    ));
-    $form->assign('elements', array(
+    ]);
+    $form->assign('elements', [
       'without_groups',
       'without_tags',
-    ));
+    ]);
     
-    $form->addFormRule(array('CRM_Lonesome_Form_Search_NoGroup', 'formRule'), $form);
+    $form->addFormRule(['CRM_Lonesome_Form_Search_NoGroup', 'formRule'], $form);
   }
 
   /**
@@ -52,13 +52,13 @@ class CRM_Lonesome_Form_Search_NoGroup extends CRM_Contact_Form_Search_Custom_Ba
    */
   function &columns() {
     // return by reference
-    $columns = array(
+    $columns = [
       ts('Contact Sub&nbsp;Type') => 'contact_sub_type',
       ts('Name') => 'sort_name',
       ts('Source') => 'source',
       ts('Created') => 'created_date',
       ts('Modified') => 'modified_date',
-    );
+    ];
     return $columns;
   }
 
@@ -142,7 +142,7 @@ class CRM_Lonesome_Form_Search_NoGroup extends CRM_Contact_Form_Search_Custom_Ba
     contact_a.contact_type = 'Individual' 
     AND contact_a.is_deleted = 0 ".$whereWithoutGroups.$whereWithoutTags;
 
-    $params = array();
+    $params = [];
     return $this->whereClause($where, $params);
   }
 
@@ -168,7 +168,7 @@ class CRM_Lonesome_Form_Search_NoGroup extends CRM_Contact_Form_Search_Custom_Ba
    *   list of errors to be posted back to the form
    */
   public static function formRule($values, $files, $form) {
-    $errors = array();
+    $errors = [];
     if (!array_key_exists('without_groups', $values) &&
         !array_key_exists('without_tags', $values))
     {
